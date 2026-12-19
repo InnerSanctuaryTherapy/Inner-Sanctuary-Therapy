@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inner Sanctuary Therapy | Individualized Virtual Therapy</title>
+<meta name="description" content="Individualized virtual therapy. A safe space to pause, heal, and rebuild. [Add details about who you serve and where you are licensed.]">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --umber: #463F3A;
+    --taupe: #8A817C;
+    --stone: #BCB8B1;
+    --linen: #F4F3EE;
+    --accent: #D11080;
+    --tint: rgba(188, 184, 177, .28);
+    --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --sans: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --max: 1120px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--umber);
+    background: var(--linen);
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible {
+    outline: 3px solid var(--umber);
+    outline-offset: 3px;
+  }
+  .wrap { width: min(var(--max), 100% - 2.5rem); margin-inline: auto; }
+
+  /* Header */
+  header.site { border-bottom: 1px solid var(--stone); }
+  header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: 1rem; }
+  .brand img { height: 76px; width: auto; }
+  nav ul { list-style: none; display: flex; gap: 2rem; margin: 0; padding: 0; align-items: center; }
+  nav a { text-decoration: none; font-size: .95rem; font-weight: 500; padding-block: .4rem; border-bottom: 2px solid transparent; }
+  nav a:hover, nav a[aria-current="page"] { border-bottom-color: var(--accent); }
+  .menu-btn {
+    display: none; background: none; border: 1px solid var(--umber); color: var(--umber);
+    font: inherit; font-weight: 500; padding: .45rem .9rem; border-radius: 6px; cursor: pointer;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-block; text-decoration: none; font-weight: 600; font-size: .95rem;
+    background: var(--umber); color: var(--linen);
+    padding: .9rem 2rem; border-radius: 999px;
+    transition: background .2s;
+  }
+  .btn:hover { background: var(--taupe); color: #fff; }
+  .btn.accent { background: var(--accent); color: #fff; }
+  .btn.accent:hover { background: var(--umber); }
+
+  /* Type */
+  h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.1; margin: 0; }
+  h1 { font-size: clamp(3rem, 7vw, 5.5rem); letter-spacing: -.01em; }
+  h2 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1.25rem; }
+  h3 { font-size: 1.5rem; margin-bottom: .6rem; }
+
+  /* Hero */
+  .hero { padding-block: clamp(3rem, 8vw, 6.5rem); }
+  .hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+  .hero p.sub {
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    font-size: clamp(1.5rem, 2.8vw, 2.05rem); line-height: 1.3;
+    margin: 1.5rem 0 2.25rem; max-width: 22ch;
+  }
+  .arch { border-radius: 220px 220px 14px 14px; overflow: hidden; background: var(--stone); }
+  .arch img { width: 100%; height: 100%; object-fit: cover; }
+  .hero .arch { aspect-ratio: 5 / 4; width: 100%; max-width: 520px; justify-self: end; }
+  .hero .arch img { object-position: 35% 50%; }
+
+  /* Welcome */
+  .welcome { background: var(--tint); padding-block: clamp(3rem, 7vw, 5.5rem); }
+  .welcome .wrap { max-width: 760px; }
+  .welcome p { margin: 0 0 1.25rem; }
+  .welcome .btn { margin-top: .75rem; }
+
+  /* Meet */
+  .meet { padding-block: clamp(3rem, 7vw, 6rem); }
+  .meet .wrap { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+  .meet .arch { aspect-ratio: 4 / 5; width: 100%; max-width: 360px; }
+  .meet .arch img { object-position: 50% 18%; }
+  .meet p { margin: 0 0 1.5rem; max-width: 58ch; }
+  .link-more { font-weight: 600; text-underline-offset: 5px; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+
+  /* Virtual sessions */
+  .virtual { background: var(--stone); padding-block: clamp(3rem, 7vw, 5rem); }
+  .virtual .wrap { max-width: 760px; text-align: center; }
+  .virtual p { margin: 0 0 1.5rem; }
+
+  /* Footer */
+  footer { background: var(--umber); color: var(--stone); padding-block: 3rem 2rem; }
+  footer .cols { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+  footer h3 { color: var(--linen); font-size: 1.4rem; }
+  footer p { margin: 0; }
+  footer a { text-decoration: none; }
+  footer a:hover { text-decoration: underline; color: var(--linen); }
+  footer .fine { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid rgba(188,184,177,.3); font-size: .85rem; }
+
+  /* Mobile */
+  @media (max-width: 820px) {
+    .menu-btn { display: inline-block; }
+    header.site .wrap { flex-wrap: wrap; }
+    .brand img { height: 64px; }
+    nav { width: 100%; order: 3; }
+    nav ul { display: none; flex-direction: column; align-items: flex-start; gap: .25rem; padding-top: .75rem; }
+    nav ul.open { display: flex; }
+    .hero .wrap, .meet .wrap { grid-template-columns: 1fr; }
+    .hero .arch { justify-self: start; border-radius: 160px 160px 14px 14px; }
+    footer .cols { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Inner Sanctuary Therapy home">
+      <img src="images/logo.png" width="213" height="76" alt="Inner Sanctuary Therapy. Counseling for Individuals, Couples, and Families.">
+    </a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav aria-label="Main">
+      <ul id="menu">
+        <li><a href="/" aria-current="page">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Services</a></li>
+        <li><a href="#">Get started</a></li>
+        <li><a href="#">Resources</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Individualized Therapy</h1>
+        <p class="sub">A safe space to pause, heal, and rebuild.</p>
+        <a class="btn accent" href="#">Get started</a>
+      </div>
+      <div class="arch">
+        <img src="images/hero.jpg" width="643" height="360" alt="An open hand reaching toward the setting sun through leaves">
+      </div>
+    </div>
+  </section>
+
+  <section class="welcome">
+    <div class="wrap">
+      <h2>Welcome</h2>
+      <p>[First paragraph: describe what brings people here and what they may be feeling.]</p>
+      <p>[Second paragraph: introduce your approach and your experience.]</p>
+      <a class="btn" href="#">Get started</a>
+    </div>
+  </section>
+
+  <section class="meet">
+    <div class="wrap">
+      <div class="arch">
+        <img src="images/portrait.jpg" width="800" height="1390" alt="Portrait of [Name], therapist at Inner Sanctuary Therapy">
+      </div>
+      <div>
+        <h2>Meet [Name]</h2>
+        <p>[Short bio: training, licensure, and a sentence about who you are.]</p>
+        <a class="link-more" href="#">Learn more</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="virtual">
+    <div class="wrap">
+      <h2>Therapy from wherever you are</h2>
+      <p>[Explain how virtual sessions work and which states you are licensed in.]</p>
+      <a class="btn" href="#">Schedule a consultation</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h3>Contact</h3>
+        <p><a href="tel:">[Phone number]</a><br><a href="mailto:">[Email address]</a></p>
+      </div>
+      <div>
+        <h3>Virtual sessions</h3>
+        <p>Serving clients in [State(s)]</p>
+      </div>
+    </div>
+    <p class="fine">© <span id="yr">2026</span> Inner Sanctuary Therapy. [Legal or licensing line goes here]</p>
+  </div>
+</footer>
+
+<script>
+  var btn = document.querySelector(".menu-btn");
+  var menu = document.getElementById("menu");
+  btn.addEventListener("click", function () {
+    var open = menu.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open);
+  });
+  document.getElementById("yr").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
